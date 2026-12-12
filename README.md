@@ -1,136 +1,235 @@
-<<<<<<< HEAD
-# Advanced RAG PDF Assistant (PRO-RAG)
+# 🚀 Advanced RAG System
 
-A modular document question-answering system combining multiple retrieval and
-context-improvement techniques, with a professional Streamlit frontend built on
-top of the existing backend.
+An intelligent Retrieval-Augmented Generation (RAG) system designed to improve document understanding, information retrieval, and AI-powered question answering.
 
-## Features
+The Advanced RAG System combines multiple advanced retrieval techniques to find relevant information from documents and generate context-aware answers with source citations.
 
-Backend retrieval pipeline:
+## 📌 About the Project
 
-- PDF and TXT ingestion and chunking
-- ChromaDB vector search with metadata and score tracking
-- Multi-Query Retrieval
-- Step-Back Prompting
-- Query Decomposition
-- HyDE (Hypothetical Document Embeddings)
-- Hybrid Retrieval (Chroma semantic search + BM25 keyword search)
-- Reciprocal Rank Fusion (RRF)
-- LLM-based reranking
-- LLM-based contextual compression
-- Grounded answers with verified source/page/chunk citations
-- Metadata filtering
-- Retrieval evaluation with Precision@K, Recall@K, MRR, page hits, and
-  context relevance
+Traditional RAG systems often struggle with complex questions, irrelevant document retrieval, and incomplete context.
 
-Streamlit frontend:
+This project addresses these challenges by combining multiple retrieval strategies, result fusion, reranking, and contextual compression into a unified architecture.
 
-- **Chat**: grounded answers with real citations, session history, and an
-  optional retrieval inspector
-- **Documents**: live index inventory, incremental PDF/TXT ingestion, duplicate
-  prevention, and index rebuild
-- **Retrieval Analytics**: live index metrics plus actual session retrieval
-  metrics (latency, retrieved counts, normalized top scores)
-- **Evaluation**: runs the real `compare_retrievers` evaluation against the
-  dataset and live index, with progress, strategy comparison, failed-case
-  diagnostics, and a downloadable Markdown report
-- **Settings**: provider/model/embedding details, API-key status (never the key
-  value), Top-K, inspector visibility, and validated metadata filters
+The goal is to build a reliable and scalable RAG application that provides accurate answers grounded in source documents.
 
-## Setup
+## ✨ Key Features
 
-1. Create and activate a virtual environment.
-2. Install dependencies:
+- **Multi-Query Retrieval:** Generates multiple search queries from a single user question.
+- **Step-Back Retrieval:** Understands broader concepts behind specific questions.
+- **Query Decomposition:** Breaks complex questions into smaller sub-questions.
+- **HyDE:** Uses hypothetical documents to improve semantic retrieval.
+- **Hybrid Search:** Combines keyword-based and vector-based search.
+- **Reciprocal Rank Fusion (RRF):** Combines results from multiple retrieval strategies.
+- **LLM Reranking:** Reorders retrieved documents based on relevance.
+- **Contextual Compression:** Removes irrelevant information from retrieved context.
+- **Source Citations:** Displays source documents used to generate answers.
+- **Metadata Filtering:** Supports filtering retrieved documents using metadata.
+- **Retrieval Evaluation:** Evaluates retrieval quality using relevant metrics.
+- **Streamlit Interface:** Provides a user-friendly interface for interacting with the RAG system.
 
-   ```bash
-   pip install -r requirements.txt
-   ```
+## 🏗️ Architecture
 
-3. Copy `.env.example` to `.env` and add your Groq API key.
-4. Put your PDF at `documents/sample.pdf` (additional PDF/TXT files can be
-   placed under `documents/` or uploaded from the Documents page).
-
-## Run the Streamlit frontend
-
-```bash
-streamlit run frontend/streamlit_app.py
+```text
+                 USER
+                  |
+                  v
+          STREAMLIT FRONTEND
+                  |
+                  v
+           QUERY PROCESSING
+                  |
+                  v
+       INTELLIGENT RETRIEVAL
+                  |
+       +----------+----------+
+       |          |          |
+       v          v          v
+   Multi-Query  Step-Back   HyDE
+       |          |          |
+       +----------+----------+
+                  |
+                  v
+             HYBRID SEARCH
+                  |
+                  v
+          METADATA FILTERING
+                  |
+                  v
+          RESULT FUSION (RRF)
+                  |
+                  v
+            LLM RERANKING
+                  |
+                  v
+        CONTEXTUAL COMPRESSION
+                  |
+                  v
+           LLM ANSWER GENERATION
+                  |
+                  v
+          ANSWER + SOURCES
 ```
 
-The app uses one cached `AdvancedRAG` instance. Changing Top-K in Settings is
-passed to each `ask()` call and does not rebuild the index. Uploaded files are
-stored in `documents/uploads/` and indexed incrementally by the backend.
+### Document Ingestion Pipeline
 
-The dark theme and navigation configuration live in `.streamlit/config.toml`.
+```text
+Document Upload
+      |
+      v
+ Document Loader
+      |
+      v
+  Text Splitting
+      |
+      v
+ Embedding Model
+      |
+      v
+    ChromaDB
+```
 
-## Run the CLI
+## 🛠️ Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Python | Core application |
+| LangChain | RAG orchestration |
+| ChromaDB | Vector database |
+| Hugging Face | Embedding models |
+| Groq | LLM inference |
+| Streamlit | Frontend interface |
+| SQLite | Planned structured data storage |
+| AWS S3 | Planned document storage |
+
+*The planned technologies are part of the future multi-source architecture.*
+
+## 📂 Project Structure
+
+```text
+advanced_rag_project/
+│
+├── frontend/
+│   └── streamlit_app.py
+│
+├── documents/
+│
+├── tests/
+│   └── evaluation/
+│
+├── main.py
+├── requirements.txt
+├── .env.example
+├── .gitignore
+└── README.md
+```
+
+*Adjust this structure to match the actual files in the repository.*
+
+## ⚙️ Installation and Setup
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/Shubham-web-ai/Advanced-RAG-System.git
+```
+
+### 2. Navigate to the project
+
+```bash
+cd Advanced-RAG-System
+```
+
+### 3. Create a virtual environment
+
+```bash
+python -m venv venv
+```
+
+### 4. Activate the environment
+
+Windows PowerShell:
+
+```powershell
+.\venv\Scripts\Activate.ps1
+```
+
+### 5. Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 6. Configure environment variables
+
+Create a `.env` file and add the API credentials required by your implementation.
+
+For example:
+
+```env
+GROQ_API_KEY=your_groq_api_key
+```
+
+Never commit your actual API keys or `.env` file to GitHub.
+
+### 7. Run the application
 
 ```bash
 python main.py
 ```
 
-## Rebuilding the index
-
-You can rebuild from the Documents page (with explicit confirmation) or by
-constructing the backend with `rebuild_index=True`.
-
-The rebuild deletes and recreates the configured ChromaDB collection and
-re-indexes every supported file under `documents/` (including uploads).
-Unchanged chunks keep their existing Chroma chunk IDs where possible, so
-evaluation ground-truth IDs remain valid.
-
-**Warning:** rebuilding deletes the configured ChromaDB collection before
-re-indexing.
-
-## Tests
+To launch the Streamlit interface:
 
 ```bash
-python -m unittest discover -s tests -t . -p "test_retrieval.py" -v
-python -m unittest discover -s tests -t . -p "test_frontend.py" -v
+python -m streamlit run frontend/streamlit_app.py
 ```
 
-The frontend tests use Streamlit's `AppTest` harness and exercise every page.
-`AppTest` prints a harmless "missing ScriptRunContext" warning in bare mode.
+## 📊 Development Roadmap
 
-## Project layout
+### Phase 1 – Intelligent Retrieval
 
-```
-frontend/
-  streamlit_app.py          # entrypoint + st.navigation
-  views/                    # page render functions (chat, documents, analytics, evaluation, settings)
-  components/               # sidebar, citations, retrieval inspector, metrics, shared UI
-  services/rag_service.py   # thin service layer over the existing backend
-  utils/                    # session-state and formatting helpers
-  assets/                   # logo and favicon
-.streamlit/config.toml      # dark theme + navigation/toolbar options
-```
+- Advanced retrieval strategies
+- Retrieval scores
+- Metadata filtering
+- Source citations
+- Retrieval evaluation dataset
+- Retrieval quality testing
 
-`frontend/views/` is intentionally not named `frontend/pages/`: Streamlit treats
-a `pages/` directory next to the entrypoint as a legacy multipage app and
-bypasses the entrypoint script. Using `views/` with `st.navigation` avoids that
-behavior.
+### Phase 2 – Multi-Source RAG
 
-## Important notes
+- Query routing
+- SQLite integration
+- ChromaDB integration
+- AWS S3 integration
+- Multi-source retrieval and aggregation
 
-- BM25 is rebuilt in memory from the documents stored in ChromaDB each time
-  the application starts, and refreshed after ingestion or rebuild.
-- HyDE embeds a hypothetical passage to search the vector database; the
-  hypothetical passage is never treated as factual answer context.
-- Reranking and compression use LLM calls, so they increase latency and API
-  usage.
-- The LLM is instructed to rank and extract only from retrieved source text,
-  but outputs should still be evaluated against a representative test set.
-- The included RRF deduplicates repeated documents within each individual
-  ranked list and identifies chunks using source, page, and content.
-- The backend does not stream tokens, so the frontend shows a `st.status`
-  progress box and the final answer; it does not fake streaming.
-- The backend has no per-document delete operation. The Documents page explains
-  how to remove a document by deleting its file and rebuilding.
-- Analytics are session-local (`st.session_state`) and reset when the browser
-  session ends; retrieval history is not persisted.
-- ChromaDB is configured with the L2 distance metric. Raw vector distances are
-  not percentages; the UI shows both raw values and a separate normalized 0-1
-  relevance score derived by the backend.
-=======
-# Advanced-RAG-System
->>>>>>> 5bb5923e07e96be8f28d9d3b471bf11037a501b9
+### Phase 3 – Self-Correcting RAG
+
+- Document grading
+- Query rewriting
+- Keyword extraction
+- LangGraph conditional workflows
+- Maximum three retrieval retries
+- Answer quality evaluation
+
+## 🎯 Project Goals
+
+- Improve retrieval accuracy.
+- Reduce irrelevant context.
+- Generate document-grounded answers.
+- Provide transparent source citations.
+- Evaluate retrieval performance.
+- Build a modular and extensible RAG architecture.
+
+## 👨‍💻 Author
+
+**Shubham Gupta**
+
+B.Sc. Computer Science Student | MERN Stack Developer | Generative AI Enthusiast
+
+GitHub: [@Shubham-web-ai](https://github.com/Shubham-web-ai)
+
+---
+
+⭐ If you find this project interesting, consider giving it a star!
+
+**Advanced RAG System – Making Document Intelligence Smarter.**
