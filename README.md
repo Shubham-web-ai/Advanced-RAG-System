@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Advanced RAG PDF Assistant (PRO-RAG)
 
 A modular document question-answering system combining multiple retrieval and
@@ -130,3 +131,6 @@ behavior.
 - ChromaDB is configured with the L2 distance metric. Raw vector distances are
   not percentages; the UI shows both raw values and a separate normalized 0-1
   relevance score derived by the backend.
+=======
+# Advanced-RAG-System
+>>>>>>> 5bb5923e07e96be8f28d9d3b471bf11037a501b9
