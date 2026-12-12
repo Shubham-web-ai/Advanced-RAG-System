@@ -1,0 +1,243 @@
+{
+  "dataset_name": "pro_rag_phase1_retrieval_eval",
+  "description": "Ground-truth retrieval evaluation dataset grounded in documents/sample.pdf and indexed ChromaDB chunks.",
+  "cases": [
+    {
+      "id": "q01",
+      "question": "What is Artificial Intelligence and what tasks does it perform?",
+      "answerable": true,
+      "expected_document_ids": ["7fe2582b-ccdc-4fd3-ab6f-69cbfd609323"],
+      "expected_sources": ["sample.pdf"],
+      "expected_pages": [1],
+      "reference_answer": "Artificial Intelligence (AI) is a field of computer science focused on building systems that perform tasks normally requiring human intelligence, such as understanding language, recognizing images, solving problems, and making predictions."
+    },
+    {
+      "id": "q02",
+      "question": "How does Machine Learning differ from writing rules by hand?",
+      "answerable": true,
+      "expected_document_ids": ["2efdb588-d34c-46e0-acf8-c7fe83c66ba6"],
+      "expected_sources": ["sample.pdf"],
+      "expected_pages": [1],
+      "reference_answer": "Instead of writing every rule by hand, developers train a Machine Learning model using examples and data so it learns patterns and makes predictions on new inputs."
+    },
+    {
+      "id": "q03",
+      "question": "What is the difference between AI and Machine Learning?",
+      "answerable": true,
+      "expected_document_ids": [
+        "7fe2582b-ccdc-4fd3-ab6f-69cbfd609323",
+        "2efdb588-d34c-46e0-acf8-c7fe83c66ba6"
+      ],
+      "expected_sources": ["sample.pdf"],
+      "expected_pages": [1],
+      "reference_answer": "AI is the broader computer science field focused on systems performing tasks requiring human intelligence, while Machine Learning is a subset of AI where models learn patterns from training data rather than relying on hand-written rules."
+    },
+    {
+      "id": "q04",
+      "question": "What kind of data and resources does Deep Learning use?",
+      "answerable": true,
+      "expected_document_ids": ["0b20c0f9-d133-4c53-930a-28fd9c0c7a6d"],
+      "expected_sources": ["sample.pdf"],
+      "expected_pages": [1],
+      "reference_answer": "Deep Learning is useful for complex data such as images, audio, and natural language, and often requires large datasets and significant computing resources."
+    },
+    {
+      "id": "q05",
+      "question": "How is Deep Learning related to Machine Learning and neural networks?",
+      "answerable": true,
+      "expected_document_ids": [
+        "2efdb588-d34c-46e0-acf8-c7fe83c66ba6",
+        "0b20c0f9-d133-4c53-930a-28fd9c0c7a6d"
+      ],
+      "expected_sources": ["sample.pdf"],
+      "expected_pages": [1],
+      "reference_answer": "Deep Learning is a subset of Machine Learning that uses neural networks with multiple layers."
+    },
+    {
+      "id": "q06",
+      "question": "What are common Natural Language Processing tasks?",
+      "answerable": true,
+      "expected_document_ids": ["52bb16f7-0569-483f-a803-a515e1d6f241"],
+      "expected_sources": ["sample.pdf"],
+      "expected_pages": [1],
+      "reference_answer": "Common NLP tasks include text classification, translation, summarization, sentiment analysis, and question answering."
+    },
+    {
+      "id": "q07",
+      "question": "What are large language models trained to do according to the NLP section?",
+      "answerable": true,
+      "expected_document_ids": ["52bb16f7-0569-483f-a803-a515e1d6f241"],
+      "expected_sources": ["sample.pdf"],
+      "expected_pages": [1],
+      "reference_answer": "Large language models are trained to process and generate text."
+    },
+    {
+      "id": "q08",
+      "question": "What is Retrieval-Augmented Generation (RAG)?",
+      "answerable": true,
+      "expected_document_ids": ["286d7219-4b80-4335-a03b-fdd74917b680"],
+      "expected_sources": ["sample.pdf"],
+      "expected_pages": [2],
+      "reference_answer": "RAG combines information retrieval with text generation by searching a knowledge source for relevant passages and providing them to a language model as context."
+    },
+    {
+      "id": "q09",
+      "question": "What extracts text from files such as PDFs during the RAG indexing process?",
+      "answerable": true,
+      "expected_document_ids": ["286d7219-4b80-4335-a03b-fdd74917b680"],
+      "expected_sources": ["sample.pdf"],
+      "expected_pages": [2],
+      "reference_answer": "A document loader extracts text from files such as PDFs at the start of the RAG indexing process."
+    },
+    {
+      "id": "q10",
+      "question": "Why does a RAG system split documents into chunks and convert them to vectors?",
+      "answerable": true,
+      "expected_document_ids": ["8e2c0d36-4322-4b18-b272-83315d7dcfbd"],
+      "expected_sources": ["sample.pdf"],
+      "expected_pages": [2],
+      "reference_answer": "A text splitter divides extracted text into smaller chunks, and an embedding model converts each chunk into a numerical vector so the vectors and text can be stored in a vector database for search."
+    },
+    {
+      "id": "q11",
+      "question": "Describe the full RAG indexing process from loading files to storing vectors.",
+      "answerable": true,
+      "expected_document_ids": [
+        "286d7219-4b80-4335-a03b-fdd74917b680",
+        "8e2c0d36-4322-4b18-b272-83315d7dcfbd"
+      ],
+      "expected_sources": ["sample.pdf"],
+      "expected_pages": [2],
+      "reference_answer": "First, a document loader extracts text from files such as PDFs. A text splitter divides the text into smaller chunks, an embedding model converts each chunk into a numerical vector, and the vectors and associated text are stored in a vector database."
+    },
+    {
+      "id": "q12",
+      "question": "What happens at query time during the RAG retrieval process?",
+      "answerable": true,
+      "expected_document_ids": [
+        "8e2c0d36-4322-4b18-b272-83315d7dcfbd",
+        "1b285bd7-a38d-4b37-abe3-10c48cca0773"
+      ],
+      "expected_sources": ["sample.pdf"],
+      "expected_pages": [2],
+      "reference_answer": "At query time, the user's question is converted into an embedding, the vector database compares it with stored document vectors to retrieve the Top-K most relevant chunks, and the language model uses the question and retrieved context to produce an answer."
+    },
+    {
+      "id": "q13",
+      "question": "What does Top-K mean in retrieval?",
+      "answerable": true,
+      "expected_document_ids": ["1b285bd7-a38d-4b37-abe3-10c48cca0773"],
+      "expected_sources": ["sample.pdf"],
+      "expected_pages": [2],
+      "reference_answer": "Top-K is the number of matching chunks requested during retrieval; for example, Top-K equal to 4 returns four matching chunks."
+    },
+    {
+      "id": "q14",
+      "question": "What are embeddings and how are similar meanings represented?",
+      "answerable": true,
+      "expected_document_ids": [
+        "1b285bd7-a38d-4b37-abe3-10c48cca0773",
+        "44d742cf-377c-4a96-86cd-f762d713c2e6"
+      ],
+      "expected_sources": ["sample.pdf"],
+      "expected_pages": [2],
+      "reference_answer": "An embedding is a numerical representation of text where texts with similar meanings have vectors that are close together in the embedding space."
+    },
+    {
+      "id": "q15",
+      "question": "How does an embedding help semantic search when wording is different?",
+      "answerable": true,
+      "expected_document_ids": ["44d742cf-377c-4a96-86cd-f762d713c2e6"],
+      "expected_sources": ["sample.pdf"],
+      "expected_pages": [2],
+      "reference_answer": "Texts with similar meanings sit close together in embedding space, allowing a vector database to use similarity search to find semantically related passages even with different wording."
+    },
+    {
+      "id": "q16",
+      "question": "What information is stored in a vector database?",
+      "answerable": true,
+      "expected_document_ids": ["44d742cf-377c-4a96-86cd-f762d713c2e6"],
+      "expected_sources": ["sample.pdf"],
+      "expected_pages": [2],
+      "reference_answer": "A vector database typically stores document embeddings along with the original text and metadata such as the source filename or page number."
+    },
+    {
+      "id": "q17",
+      "question": "Which Python vector database is mentioned as an example in the document?",
+      "answerable": true,
+      "expected_document_ids": [
+        "44d742cf-377c-4a96-86cd-f762d713c2e6",
+        "11167a15-0274-46bf-a492-c9bf68a32b88"
+      ],
+      "expected_sources": ["sample.pdf"],
+      "expected_pages": [2],
+      "reference_answer": "Chroma is mentioned as an example of a vector database used in Python applications."
+    },
+    {
+      "id": "q18",
+      "question": "Which AI and Deep Learning tasks involve visual or audio data?",
+      "answerable": true,
+      "expected_document_ids": [
+        "7fe2582b-ccdc-4fd3-ab6f-69cbfd609323",
+        "0b20c0f9-d133-4c53-930a-28fd9c0c7a6d"
+      ],
+      "expected_sources": ["sample.pdf"],
+      "expected_pages": [1],
+      "reference_answer": "AI involves recognizing images, and Deep Learning is especially useful for complex data such as images, audio, and natural language."
+    },
+    {
+      "id": "q19",
+      "question": "What example questions are listed at the end of the sample document?",
+      "answerable": true,
+      "expected_document_ids": ["11167a15-0274-46bf-a492-c9bf68a32b88"],
+      "expected_sources": ["sample.pdf"],
+      "expected_pages": [2],
+      "reference_answer": "The sample document lists five example questions about AI vs ML, splitting documents into chunks, Top-K, vector database contents, and how embeddings help semantic search."
+    },
+    {
+      "id": "q20",
+      "question": "What mathematical formula does BM25Okapi use for inverse document frequency?",
+      "answerable": false,
+      "expected_document_ids": [],
+      "expected_sources": [],
+      "expected_pages": [],
+      "reference_answer": "Information not found in the provided document."
+    },
+    {
+      "id": "q21",
+      "question": "What are the default HNSW ef_construction and max_neighbors settings in ChromaDB?",
+      "answerable": false,
+      "expected_document_ids": [],
+      "expected_sources": [],
+      "expected_pages": [],
+      "reference_answer": "Information not found in the provided document."
+    },
+    {
+      "id": "q22",
+      "question": "How much GPU VRAM is required to train GPT-4?",
+      "answerable": false,
+      "expected_document_ids": [],
+      "expected_sources": [],
+      "expected_pages": [],
+      "reference_answer": "Information not found in the provided document."
+    },
+    {
+      "id": "q23",
+      "question": "What Docker command deploys this RAG application to Kubernetes?",
+      "answerable": false,
+      "expected_document_ids": [],
+      "expected_sources": [],
+      "expected_pages": [],
+      "reference_answer": "Information not found in the provided document."
+    },
+    {
+      "id": "q24",
+      "question": "Which authors published the 2017 Attention Is All You Need paper?",
+      "answerable": false,
+      "expected_document_ids": [],
+      "expected_sources": [],
+      "expected_pages": [],
+      "reference_answer": "Information not found in the provided document."
+    }
+  ]
+}
